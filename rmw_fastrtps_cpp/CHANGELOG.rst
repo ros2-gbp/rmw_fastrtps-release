@@ -2,30 +2,131 @@
 Changelog for package rmw_fastrtps_cpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-8.4.6 (2026-12-04)
-------------------
-* Fix serialized takes dropping the sample after an ignored one (backport `#975 <https://github.com/ros2/rmw_fastrtps//issues/975>`_) (`#982 <https://github.com/ros2/rmw_fastrtps//issues/982>`_)
+9.4.13 (2026-12-23)
+-------------------
+* Create ContentFilteredTopic before destroying DataReader on filter update (backport `#991 <https://github.com/ros2/rmw_fastrtps/issues/991>`_) (`#998 <https://github.com/ros2/rmw_fastrtps/issues/998>`_)
+  (cherry picked from commit 3f694f6ea8a24e224e6264aab3c03a74c0a285b9)
+  Co-authored-by: Trần Hoài Phú <162402244+TranHoaiPhu@users.noreply.github.com>
+  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
+  Co-authored-by: Claude Fable 5.2 <noreply@anthropic.com>
 * Contributors: mergify[bot]
 
-8.4.5 (2026-11-03)
-------------------
-
-8.4.4 (2026-06-02)
-------------------
-* fix: remove superflous buildtool_export_depend. (`#852 <https://github.com/ros2/rmw_fastrtps/issues/852>`_) (`#857 <https://github.com/ros2/rmw_fastrtps/issues/857>`_)
-  (cherry picked from commit 19f2e7fe0ce2e77b80c6bc2b7b9a7471c54f14d3)
-  Co-authored-by: Tomoya Fujita <Tomoya.Fujita@sony.com>
+9.4.12 (2026-12-04)
+-------------------
+* Fix serialized takes dropping the sample after an ignored one (backport `#975 <https://github.com/ros2/rmw_fastrtps//issues/975>`_) (`#980 <https://github.com/ros2/rmw_fastrtps//issues/980>`_)
 * Contributors: mergify[bot]
 
-8.4.3 (2025-08-14)
-------------------
-
-8.4.2 (2025-03-12)
-------------------
-* Added rmw_event_type_is_supported (`#809 <https://github.com/ros2/rmw_fastrtps/issues/809>`_) (`#813 <https://github.com/ros2/rmw_fastrtps/issues/813>`_)
+9.4.11 (2026-11-03)
+-------------------
+* Report main publisher GID for messages taken from the buffer-aware CPU channel. (`#927 <https://github.com/ros2/rmw_fastrtps/issues/927>`_) (`#932 <https://github.com/ros2/rmw_fastrtps/issues/932>`_)
+* Serialize encapsulation header on buffer aware topics (`#891 <https://github.com/ros2/rmw_fastrtps/issues/891>`_) (`#893 <https://github.com/ros2/rmw_fastrtps/issues/893>`_)
 * Contributors: mergify[bot]
 
-8.4.1 (2024-06-27)
+9.4.10 (2026-09-15)
+-------------------
+* Add missing exec_depend on rmw_dds_common (`#920 <https://github.com/ros2/rmw_fastrtps/issues/920>`_)
+* Reuse FastBuffer managed buffer for each endpoint. (`#904 <https://github.com/ros2/rmw_fastrtps/issues/904>`_) (`#907 <https://github.com/ros2/rmw_fastrtps/issues/907>`_)
+* Contributors: mergify[bot]
+
+9.4.9 (2026-07-30)
+------------------
+* Fix buffer-aware subscriptions to preserve unread data across rmw_wait calls (`#900 <https://github.com/ros2/rmw_fastrtps/issues/900>`_) (`#902 <https://github.com/ros2/rmw_fastrtps/issues/902>`_)
+* Fix transient-local publishing for buffer-aware path (`#898 <https://github.com/ros2/rmw_fastrtps/issues/898>`_) (`#901 <https://github.com/ros2/rmw_fastrtps/issues/901>`_)
+* Contributors: mergify[bot]
+
+9.4.8 (2026-05-13)
+------------------
+* Clean up logs for the rosidl::Buffer path (`#886 <https://github.com/ros2/rmw_fastrtps//issues/886>`_) (`#887 <https://github.com/ros2/rmw_fastrtps//issues/887>`_)
+* Change the buffer-aware BUFBE: -> bufbe. (backport `#880 <https://github.com/ros2/rmw_fastrtps//issues/880>`_) (`#884 <https://github.com/ros2/rmw_fastrtps//issues/884>`_)
+* Fix UB in accessing the keys (`#879 <https://github.com/ros2/rmw_fastrtps//issues/879>`_) (`#882 <https://github.com/ros2/rmw_fastrtps//issues/882>`_)
+* Contributors: mergify[bot]
+
+9.4.7 (2026-04-14)
+------------------
+
+* Remove warning when compiling with ``lcang`` (`#876 <https://github.com/ros2/rmw_fastrtps/issues/876>`_)
+
+* Contributors: Alejandro Hernández Cordero
+
+9.4.6 (2026-04-09)
+------------------
+* Add support for rosidl::Buffer-aware per-endpoint pub/sub (`#867 <https://github.com/ros2/rmw_fastrtps/issues/867>`_)
+* Contributors: CY Chen
+
+9.4.5 (2026-03-30)
+------------------
+* Use new aggregate rosidl target instead of _TARGETS (`#870 <https://github.com/ros2/rmw_fastrtps/issues/870>`_)
+* Enable content filtering flag (`#869 <https://github.com/ros2/rmw_fastrtps/issues/869>`_)
+* fix: remove superflous buildtool_export_depend. (`#852 <https://github.com/ros2/rmw_fastrtps/issues/852>`_)
+* Contributors: Alexis Tsogias, Barry Xu, Tomoya Fujita
+
+9.4.4 (2025-11-18)
+------------------
+* add : get clients, servers info (`#771 <https://github.com/ros2/rmw_fastrtps/issues/771>`_)
+* Contributors: Minju, Lee
+
+9.4.3 (2025-10-20)
+------------------
+* Do not include rosidl_typesupport\_{c,cpp} in rmw impl typesupport list (`#843 <https://github.com/ros2/rmw_fastrtps/issues/843>`_)
+* Contributors: Christophe Bedard
+
+9.4.2 (2025-07-29)
+------------------
+
+9.4.1 (2025-07-01)
+------------------
+* fix cmake deprecation (`#831 <https://github.com/ros2/rmw_fastrtps/issues/831>`_)
+* Contributors: mosfet80
+
+9.4.0 (2025-04-25)
+------------------
+
+9.3.2 (2025-04-18)
+------------------
+* Address RHEL warnings and missing includes. (`#819 <https://github.com/ros2/rmw_fastrtps/issues/819>`_)
+* Support topic instances (`#753 <https://github.com/ros2/rmw_fastrtps/issues/753>`_)
+* Switch to ament_cmake_ros_core package (`#818 <https://github.com/ros2/rmw_fastrtps/issues/818>`_)
+* Contributors: Miguel Company, Scott K Logan, Tomoya Fujita
+
+9.3.1 (2025-03-11)
+------------------
+* Added rmw_event_type_is_supported (`#809 <https://github.com/ros2/rmw_fastrtps/issues/809>`_)
+* use rmw_enclave_options_xxx APIs instead. (`#808 <https://github.com/ros2/rmw_fastrtps/issues/808>`_)
+* Contributors: Alejandro Hernández Cordero, Tomoya Fujita
+
+9.3.0 (2025-03-04)
+------------------
+* Add deprecation warning for FASTRTPS_DEFAULT_PROFILES_FILE (`#806 <https://github.com/ros2/rmw_fastrtps/issues/806>`_)
+* Contributors: Carlos Espinoza Curto
+
+9.2.1 (2025-02-17)
+------------------
+* Export a modern CMake target (`#805 <https://github.com/ros2/rmw_fastrtps/issues/805>`_)
+* Changes to build against Fast DDS 3.0 (`#776 <https://github.com/ros2/rmw_fastrtps/issues/776>`_)
+* Fix some overwritten errors in rmw_fastrtps. (`#799 <https://github.com/ros2/rmw_fastrtps/issues/799>`_)
+* Contributors: Chris Lalancette, Miguel Company, Shane Loretz
+
+9.2.0 (2024-12-20)
+------------------
+* Instrument client/service for end-to-end request/response tracking (`#787 <https://github.com/ros2/rmw_fastrtps/issues/787>`_)
+* Contributors: Christophe Bedard
+
+9.1.0 (2024-11-25)
+------------------
+
+9.0.3 (2024-11-20)
+------------------
+
+9.0.2 (2024-10-03)
+------------------
+
+9.0.1 (2024-07-29)
+------------------
+
+9.0.0 (2024-06-17)
+------------------
+
+8.5.0 (2024-04-26)
 ------------------
 
 8.4.0 (2024-04-09)
