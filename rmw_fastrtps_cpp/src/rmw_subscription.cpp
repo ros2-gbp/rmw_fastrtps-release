@@ -37,8 +37,8 @@
 #include "rmw_fastrtps_shared_cpp/subscription.hpp"
 #include "rmw_fastrtps_shared_cpp/create_rmw_gid.hpp"
 
-#include "rmw_fastrtps_cpp/identifier.hpp"
-#include "rmw_fastrtps_cpp/subscription.hpp"
+#include "identifier.hpp"
+#include "subscription.hpp"
 
 #include "buffer_backend_context.hpp"
 #include "buffer_endpoint_registry.hpp"
@@ -317,7 +317,7 @@ rmw_destroy_subscription(rmw_node_t * node, rmw_subscription_t * subscription)
     }
     info->accel_data_reader_listener_.reset();
     if (info->accel_topic_) {
-      info->dds_participant_->delete_topic(info->accel_topic_);
+      participant_info->delete_topic(info->accel_topic_, nullptr);
       info->accel_topic_ = nullptr;
     }
 

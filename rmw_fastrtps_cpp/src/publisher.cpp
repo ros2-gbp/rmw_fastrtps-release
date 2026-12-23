@@ -14,6 +14,7 @@
 // limitations under the License.
 
 #include <string>
+#include <unordered_map>
 
 #include "fastdds/dds/core/policy/QosPolicies.hpp"
 #include "fastdds/dds/domain/DomainParticipant.hpp"
@@ -45,8 +46,8 @@
 #include "rmw_fastrtps_shared_cpp/rmw_common.hpp"
 #include "rmw_fastrtps_shared_cpp/utils.hpp"
 
-#include "rmw_fastrtps_cpp/identifier.hpp"
-#include "rmw_fastrtps_cpp/publisher.hpp"
+#include "identifier.hpp"
+#include "publisher.hpp"
 
 #include "buffer_backend_context.hpp"
 #include "rosidl_buffer_backend_registry/backend_utils.hpp"
@@ -366,6 +367,7 @@ rmw_fastrtps_cpp::create_publisher(
     info->serialization_context_ = participant_info->buffer_serialization_context_;
     info->backend_metadata_ = backend_metadata;
     info->participant_ = dds_participant;
+    info->participant_info_ = participant_info;
     info->dds_publisher_ = publisher;
 
     info->local_endpoint_info_ = rmw_get_zero_initialized_topic_endpoint_info();

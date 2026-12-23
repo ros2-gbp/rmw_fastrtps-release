@@ -40,8 +40,8 @@
 #include "rmw_fastrtps_shared_cpp/rmw_context_impl.hpp"
 #include "rmw_fastrtps_shared_cpp/create_rmw_gid.hpp"
 
-#include "rmw_fastrtps_cpp/identifier.hpp"
-#include "rmw_fastrtps_cpp/publisher.hpp"
+#include "identifier.hpp"
+#include "publisher.hpp"
 
 #include "rmw_dds_common/context.hpp"
 #include "rmw_dds_common/msg/participant_entities_info.hpp"
@@ -381,8 +381,8 @@ rmw_destroy_publisher(rmw_node_t * node, rmw_publisher_t * publisher)
       if (endpoint->data_writer) {
         info->dds_publisher_->delete_datawriter(endpoint->data_writer);
       }
-      if (endpoint->topic && endpoint->owns_topic) {
-        info->participant_->delete_topic(endpoint->topic);
+      if (endpoint->topic) {
+        info->participant_info_->delete_topic(endpoint->topic, nullptr);
       }
     }
 

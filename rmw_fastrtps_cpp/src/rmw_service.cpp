@@ -55,7 +55,7 @@
 #include "rmw_fastrtps_shared_cpp/rmw_context_impl.hpp"
 #include "rmw_fastrtps_shared_cpp/utils.hpp"
 
-#include "rmw_fastrtps_cpp/identifier.hpp"
+#include "identifier.hpp"
 
 #include "type_support_common.hpp"
 
@@ -416,6 +416,9 @@ rmw_create_service(
     RMW_SET_ERROR_MSG("create_service() failed to create response DataWriter");
     return nullptr;
   }
+
+  info->response_reader_wait_timeout_ =
+    rmw_fastrtps_shared_cpp::response_reader_wait_timeout(info->response_writer_->get_qos());
 
   // Set the StatusCondition to none to prevent triggering via WaitSets
   info->response_writer_->get_statuscondition().set_enabled_statuses(

@@ -26,12 +26,13 @@
 
 #include "rcutils/logging_macros.h"
 
+#include "rmw_fastrtps_shared_cpp/custom_participant_info.hpp"
 #include "rmw_fastrtps_shared_cpp/custom_publisher_info.hpp"
 #include "rmw_fastrtps_shared_cpp/qos.hpp"
 #include "rmw_fastrtps_shared_cpp/rmw_common.hpp"
 #include "rmw_fastrtps_shared_cpp/TypeSupport.hpp"
 
-#include "rmw_fastrtps_cpp/identifier.hpp"
+#include "identifier.hpp"
 #include "buffer_backend_context.hpp"
 
 #include "rosidl_typesupport_fastrtps_cpp/message_type_support.h"
@@ -63,19 +64,12 @@ create_pending_buffer_writers(CustomPublisherInfo * info)
     endpoint->subscriber_endpoint_info = p.subscriber_endpoint_info;
     endpoint->backend_metadata = std::move(p.backend_metadata);
 
-    eprosima::fastdds::dds::Topic * topic = nullptr;
-    auto * existing_desc = info->participant_->lookup_topicdescription(p.unique_topic);
-    if (existing_desc) {
-      topic = dynamic_cast<eprosima::fastdds::dds::Topic *>(existing_desc);
-      if (topic) {
-        endpoint->owns_topic = false;
-      }
-    }
-    if (!topic) {
-      eprosima::fastdds::dds::TopicQos topic_qos = info->topic_->get_qos();
-      topic = info->participant_->create_topic(
-        p.unique_topic, info->type_support_.get_type_name(), topic_qos);
-    }
+    // The accelerated topic may already exist when the subscription lives in the
+    // same participant; use the participant's use-counted topics so that it is
+    // deleted only after both the subscription and this endpoint released it.
+    eprosima::fastdds::dds::TopicQos topic_qos = info->topic_->get_qos();
+    eprosima::fastdds::dds::Topic * topic = info->participant_info_->find_or_create_topic(
+      p.unique_topic, info->type_support_.get_type_name(), topic_qos, nullptr);
     if (!topic) {
       RCUTILS_LOG_ERROR_NAMED(
         "rmw_fastrtps_cpp",
@@ -101,9 +95,7 @@ create_pending_buffer_writers(CustomPublisherInfo * info)
     auto * data_writer = info->dds_publisher_->create_datawriter(
       topic, writer_qos, nullptr);
     if (!data_writer) {
-      if (endpoint->owns_topic) {
-        info->participant_->delete_topic(topic);
-      }
+      info->participant_info_->delete_topic(topic, nullptr);
       RCUTILS_LOG_ERROR_NAMED(
         "rmw_fastrtps_cpp",
         "Failed to create per-subscriber DataWriter for '%s'", p.unique_topic.c_str());
@@ -136,7 +128,10 @@ create_pending_buffer_writers(CustomPublisherInfo * info)
 ///
 /// - Write once to the shared CPU channel for all CPU-only subscribers.
 /// - Write per-endpoint to peer-to-peer channels for non-CPU subscribers.
-void
+///
+/// A failure for one channel does not stop the others; RMW_RET_ERROR is returned
+/// if any of them failed.
+rmw_ret_t
 publish_to_buffer_endpoints(
   CustomPublisherInfo * info,
   const void * ros_message,
@@ -148,6 +143,7 @@ publish_to_buffer_endpoints(
   auto & state = *info->buffer_state_;
 
   std::lock_guard<std::mutex> lock(state.mutex);
+  rmw_ret_t ret = RMW_RET_OK;
 
   eprosima::fastdds::dds::Time_t stamp;
   eprosima::fastdds::dds::Time_t::now(stamp);
@@ -167,6 +163,7 @@ publish_to_buffer_endpoints(
       RCUTILS_LOG_ERROR_NAMED(
         "rmw_fastrtps_cpp",
         "Failed to write to CPU channel DataWriter");
+      ret = RMW_RET_ERROR;
     }
   }
 
@@ -196,6 +193,7 @@ publish_to_buffer_endpoints(
       RCUTILS_LOG_ERROR_NAMED(
         "rmw_fastrtps_cpp",
         "Buffer-aware serialize missing buffer backend context");
+      ret = RMW_RET_ERROR;
       continue;
     }
     bool ok = false;
@@ -208,6 +206,7 @@ publish_to_buffer_endpoints(
         "rmw_fastrtps_cpp",
         "Buffer-aware serialize threw for endpoint '%s': %s",
         endpoint->key.c_str(), e.what());
+      ret = RMW_RET_ERROR;
       continue;
     }
 
@@ -215,6 +214,7 @@ publish_to_buffer_endpoints(
       RCUTILS_LOG_ERROR_NAMED(
         "rmw_fastrtps_cpp",
         "Buffer-aware serialize failed for endpoint '%s'", endpoint->key.c_str());
+      ret = RMW_RET_ERROR;
       continue;
     }
 
@@ -230,8 +230,14 @@ publish_to_buffer_endpoints(
       RCUTILS_LOG_ERROR_NAMED(
         "rmw_fastrtps_cpp",
         "Buffer-aware write failed for endpoint '%s'", endpoint->key.c_str());
+      ret = RMW_RET_ERROR;
     }
   }
+
+  if (RMW_RET_OK != ret) {
+    RMW_SET_ERROR_MSG("cannot publish data");
+  }
+  return ret;
 }
 
 }  // namespace
@@ -256,6 +262,7 @@ rmw_publish(
     return RMW_RET_INVALID_ARGUMENT);
 
   auto info = static_cast<CustomPublisherInfo *>(publisher->data);
+  info->publish_count_.fetch_add(1);
   if (info->is_buffer_aware_) {
     // Check whether any non-backend-aware (legacy) subscribers exist.
     // If so, skip buffer channels entirely and fall through to the main
@@ -271,8 +278,7 @@ rmw_publish(
     }
 
     if (total_matched <= buffer_aware_count) {
-      publish_to_buffer_endpoints(info, ros_message, publisher);
-      return RMW_RET_OK;
+      return publish_to_buffer_endpoints(info, ros_message, publisher);
     }
   }
 

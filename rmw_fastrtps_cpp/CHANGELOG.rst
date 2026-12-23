@@ -2,44 +2,73 @@
 Changelog for package rmw_fastrtps_cpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-9.4.13 (2026-12-23)
--------------------
-* Create ContentFilteredTopic before destroying DataReader on filter update (backport `#991 <https://github.com/ros2/rmw_fastrtps/issues/991>`_) (`#998 <https://github.com/ros2/rmw_fastrtps/issues/998>`_)
-  (cherry picked from commit 3f694f6ea8a24e224e6264aab3c03a74c0a285b9)
-  Co-authored-by: Trần Hoài Phú <162402244+TranHoaiPhu@users.noreply.github.com>
-  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
-  Co-authored-by: Claude Fable 5.2 <noreply@anthropic.com>
-* Contributors: mergify[bot]
-
-9.4.12 (2026-12-04)
--------------------
-* Fix serialized takes dropping the sample after an ignored one (backport `#975 <https://github.com/ros2/rmw_fastrtps//issues/975>`_) (`#980 <https://github.com/ros2/rmw_fastrtps//issues/980>`_)
-* Contributors: mergify[bot]
-
-9.4.11 (2026-11-03)
--------------------
-* Report main publisher GID for messages taken from the buffer-aware CPU channel. (`#927 <https://github.com/ros2/rmw_fastrtps/issues/927>`_) (`#932 <https://github.com/ros2/rmw_fastrtps/issues/932>`_)
-* Serialize encapsulation header on buffer aware topics (`#891 <https://github.com/ros2/rmw_fastrtps/issues/891>`_) (`#893 <https://github.com/ros2/rmw_fastrtps/issues/893>`_)
-* Contributors: mergify[bot]
-
-9.4.10 (2026-09-15)
--------------------
-* Add missing exec_depend on rmw_dds_common (`#920 <https://github.com/ros2/rmw_fastrtps/issues/920>`_)
-* Reuse FastBuffer managed buffer for each endpoint. (`#904 <https://github.com/ros2/rmw_fastrtps/issues/904>`_) (`#907 <https://github.com/ros2/rmw_fastrtps/issues/907>`_)
-* Contributors: mergify[bot]
-
-9.4.9 (2026-07-30)
+9.6.4 (2026-12-23)
 ------------------
-* Fix buffer-aware subscriptions to preserve unread data across rmw_wait calls (`#900 <https://github.com/ros2/rmw_fastrtps/issues/900>`_) (`#902 <https://github.com/ros2/rmw_fastrtps/issues/902>`_)
-* Fix transient-local publishing for buffer-aware path (`#898 <https://github.com/ros2/rmw_fastrtps/issues/898>`_) (`#901 <https://github.com/ros2/rmw_fastrtps/issues/901>`_)
-* Contributors: mergify[bot]
+* Reject XCDR2 encapsulations in message deserialization (`#997 <https://github.com/ros2/rmw_fastrtps/issues/997>`_)
+* Create ContentFilteredTopic before destroying DataReader on filter update (`#991 <https://github.com/ros2/rmw_fastrtps/issues/991>`_)
+* Contributors: Trần Hoài Phú
 
-9.4.8 (2026-05-13)
+9.6.3 (2026-12-04)
 ------------------
-* Clean up logs for the rosidl::Buffer path (`#886 <https://github.com/ros2/rmw_fastrtps//issues/886>`_) (`#887 <https://github.com/ros2/rmw_fastrtps//issues/887>`_)
-* Change the buffer-aware BUFBE: -> bufbe. (backport `#880 <https://github.com/ros2/rmw_fastrtps//issues/880>`_) (`#884 <https://github.com/ros2/rmw_fastrtps//issues/884>`_)
-* Fix UB in accessing the keys (`#879 <https://github.com/ros2/rmw_fastrtps//issues/879>`_) (`#882 <https://github.com/ros2/rmw_fastrtps//issues/882>`_)
-* Contributors: mergify[bot]
+* Use-count the accelerated buffer topics shared within a participant (`#938 <https://github.com/ros2/rmw_fastrtps//issues/938>`_)
+* Revert "Increase default size of shared-memory segments and socket buffers (`#979 <https://github.com/ros2/rmw_fastrtps//issues/979>`_)" (`#987 <https://github.com/ros2/rmw_fastrtps//issues/987>`_)
+* Increase default size of shared-memory segments and socket buffers (`#979 <https://github.com/ros2/rmw_fastrtps//issues/979>`_)
+* Remove deprecated FASTRTPS_DEFAULT_PROFILES_FILE fallback (`#986 <https://github.com/ros2/rmw_fastrtps//issues/986>`_)
+* Contributors: Christophe Bedard, Maurice Alexander Purnawan, Miguel Company
+
+9.6.2 (2026-11-30)
+------------------
+* Make rmw_send_response take a const response (`#968 <https://github.com/ros2/rmw_fastrtps/issues/968>`_)
+* Fix serialized takes dropping the sample after an ignored one (`#975 <https://github.com/ros2/rmw_fastrtps/issues/975>`_)
+* Pass the publisher's endpoint info to buffer backends on the accelerated channel (`#962 <https://github.com/ros2/rmw_fastrtps/issues/962>`_)
+* Fail serialized takes of messages received through a buffer backend (`#966 <https://github.com/ros2/rmw_fastrtps/issues/966>`_)
+* Wait for the client's response reader before dropping a service response (`#956 <https://github.com/ros2/rmw_fastrtps/issues/956>`_)
+* Wait on the buffer channel DataWriters in wait_for_all_acked (`#953 <https://github.com/ros2/rmw_fastrtps/issues/953>`_)
+* Contributors: Maurice Alexander Purnawan, Michael Carroll, Tomoya Fujita, tobdub
+
+9.6.1 (2026-11-03)
+------------------
+* Report the written length in rmw_serialize (`#964 <https://github.com/ros2/rmw_fastrtps/issues/964>`_)
+* Fix buffer discovery during participant initialization (`#960 <https://github.com/ros2/rmw_fastrtps/issues/960>`_)
+* Report correct new message counts for buffer-aware subscriptions (`#951 <https://github.com/ros2/rmw_fastrtps/issues/951>`_)
+* Return an error when a buffer-aware publish fails (`#958 <https://github.com/ros2/rmw_fastrtps/issues/958>`_)
+* Check rmw_take_with_info arguments before the buffer-aware path (`#955 <https://github.com/ros2/rmw_fastrtps/issues/955>`_)
+* Fix spurious QoS event wakeups in rmw_wait (`#930 <https://github.com/ros2/rmw_fastrtps/issues/930>`_)
+* Honor ignore_local_publications on the loaned and dynamic take paths (`#944 <https://github.com/ros2/rmw_fastrtps/issues/944>`_)
+* Report an error for unknown acceptable_buffer_backends names (`#946 <https://github.com/ros2/rmw_fastrtps/issues/946>`_)
+* Support rmw_take_sequence for buffer-aware subscriptions (`#936 <https://github.com/ros2/rmw_fastrtps/issues/936>`_)
+* Honor ignore_local_publications on the buffer-aware take paths (`#934 <https://github.com/ros2/rmw_fastrtps/issues/934>`_)
+* Remove ament_export_include_directories and ament_export_libraries calls (`#924 <https://github.com/ros2/rmw_fastrtps/issues/924>`_)
+* Report main publisher GID for messages taken from the buffer-aware CPU channel. (`#927 <https://github.com/ros2/rmw_fastrtps/issues/927>`_)
+* Remove rmw_fastrtps_dynamic_cpp and rmw_fastrtps_shared_cpp (`#923 <https://github.com/ros2/rmw_fastrtps/issues/923>`_)
+* Use the SPDX identifier Apache-2.0 in package.xml license tags (`#921 <https://github.com/ros2/rmw_fastrtps/issues/921>`_)
+* Contributors: Dennis Lanov, Maurice Alexander Purnawan, Michael Carroll, Miguel Company, ObeliskGate, Tomoya Fujita
+
+9.6.0 (2026-09-16)
+------------------
+* Add missing exec_depend on rmw_dds_common (`#919 <https://github.com/ros2/rmw_fastrtps/issues/919>`_)
+* Unique network flows optional checks (`#872 <https://github.com/ros2/rmw_fastrtps/issues/872>`_)
+* Reuse FastBuffer managed buffer for each endpoint. (`#904 <https://github.com/ros2/rmw_fastrtps/issues/904>`_)
+* Contributors: Daisuke Kato, Scott K Logan, Thomas Moore
+
+9.5.2 (2026-07-28)
+------------------
+* Fix buffer-aware subscriptions to preserve unread data across rmw_wait calls (`#900 <https://github.com/ros2/rmw_fastrtps/issues/900>`_)
+* Fix transient-local publishing for buffer-aware path (`#898 <https://github.com/ros2/rmw_fastrtps/issues/898>`_)
+* use C++ 20 in default. (`#894 <https://github.com/ros2/rmw_fastrtps/issues/894>`_)
+* Serialize encapsulation header on buffer aware topics (`#891 <https://github.com/ros2/rmw_fastrtps/issues/891>`_)
+* Contributors: CY Chen, Miguel Company, Tomoya Fujita
+
+9.5.1 (2026-05-13)
+------------------
+* Clean up logs for the rosidl::Buffer path (`#886 <https://github.com/ros2/rmw_fastrtps//issues/886>`_)
+* Contributors: CY Chen
+
+9.5.0 (2026-05-07)
+------------------
+* Fix rmw_take_serialized. (`#881 <https://github.com/ros2/rmw_fastrtps/issues/881>`_)
+* Fix UB in accessing the keys (`#879 <https://github.com/ros2/rmw_fastrtps/issues/879>`_)
+* Contributors: Chris Lalancette
 
 9.4.7 (2026-04-14)
 ------------------
