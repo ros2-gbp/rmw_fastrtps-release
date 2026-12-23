@@ -1,3 +1,26 @@
+## rmw_fastrtps (rolling) - 9.6.4-1
+
+The packages in the `rmw_fastrtps` repository were released into the `rolling` distro by running `/usr/bin/bloom-release -r rolling -t rolling -y --no-web --override-release-repository-push-url https://github.com/ros2-gbp/rmw_fastrtps-release.git rmw_fastrtps` on `Wed, 23 Dec 2026 19:13:53 -0000`
+
+The `rmw_fastrtps_cpp` package was released.
+
+Version of package(s) in repository `rmw_fastrtps`:
+
+- upstream repository: https://github.com/ros2/rmw_fastrtps.git
+- release repository: https://github.com/ros2-gbp/rmw_fastrtps-release.git
+- rosdistro version: `9.6.3-1`
+- old version: `9.6.3-1`
+- new version: `9.6.4-1`
+
+Versions of tools used:
+
+- bloom version: `0.14.4`
+- catkin_pkg version: `1.1.1`
+- rosdep version: `0.27.0`
+- rosdistro version: `1.1.0`
+- vcstools version: `0.1.42`
+
+
 ## rmw_fastrtps (lyrical) - 9.4.13-1
 
 The packages in the `rmw_fastrtps` repository were released into the `lyrical` distro by running `/usr/bin/bloom-release -r lyrical -t lyrical -y --no-web rmw_fastrtps` on `Wed, 23 Dec 2026 18:17:07 -0000`
